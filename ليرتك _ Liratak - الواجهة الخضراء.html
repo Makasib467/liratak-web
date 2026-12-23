@@ -1,0 +1,1054 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl" data-theme="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ليرتك | Liratak - سهل ومباشر للاستخدام</title>
+
+    <!-- PWA & Mobile Web App Meta Tags -->
+    <meta name="theme-color" content="#16803c">
+    <meta name="mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <meta name="apple-mobile-web-app-title" content="ليرتك">
+    <link id="dynamic-manifest" rel="manifest" href="">
+    <link id="apple-touch-icon" rel="apple-touch-icon" href="">
+
+    <!-- Optional Google Font with graceful local fallback -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800;900&display=swap" rel="stylesheet">
+
+    <!-- ALL CSS IS FULLY EMBEDDED HERE SO IT NEVER RENDERS UNSTYLED -->
+    <style>
+        /* ========== CSS Design Tokens ========== */
+        :root {
+            --brand-green: #16803c;
+            --brand-green-dark: #116630;
+            --brand-green-deep: #0d5226;
+            --hero-bg: linear-gradient(165deg, #1b8e44 0%, #16803c 52%, #116630 100%);
+            --surface-bg: #070e0a;
+            --surface-card: #0e1a12;
+            --surface-border: #1e3526;
+            --text-on-green: #ffffff;
+            --text-on-green-muted: rgba(255, 255, 255, 0.9);
+            --text: #f3f7f4;
+            --text-muted: #9eb3a5;
+            --accent: #22e568;
+            --accent-soft: rgba(34, 229, 104, 0.14);
+            --shadow: 0 20px 50px rgba(0, 0, 0, 0.35);
+            --radius-sm: 12px;
+            --radius-md: 16px;
+            --radius-lg: 24px;
+            --max-width: 1120px;
+        }
+
+        [data-theme="light"] {
+            --surface-bg: #f3f8f5;
+            --surface-card: #ffffff;
+            --surface-border: #d5e4da;
+            --text: #102016;
+            --text-muted: #4b6153;
+            --accent: #16803c;
+            --accent-soft: rgba(22, 128, 60, 0.12);
+            --shadow: 0 14px 34px rgba(16, 32, 22, 0.08);
+        }
+
+        /* ========== Reset & Base ========== */
+        *, *::before, *::after {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        html {
+            scroll-behavior: smooth;
+            -webkit-text-size-adjust: 100%;
+        }
+
+        body {
+            font-family: 'Tajawal', 'Segoe UI', system-ui, -apple-system, sans-serif;
+            background-color: var(--surface-bg);
+            color: var(--text);
+            line-height: 1.65;
+            overflow-x: hidden;
+        }
+
+        a { color: inherit; text-decoration: none; }
+        button, input, select { font-family: inherit; color: inherit; }
+        button { cursor: pointer; border: none; background: transparent; }
+
+        .container {
+            width: 100%;
+            max-width: var(--max-width);
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        /* ========== Hero Green Canvas ========== */
+        .hero-canvas {
+            position: relative;
+            background: var(--hero-bg);
+            color: var(--text-on-green);
+            overflow: hidden;
+            padding-bottom: 36px;
+        }
+
+        .hero-curves {
+            position: absolute;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            opacity: 0.22;
+        }
+
+        /* ========== Top Header ========== */
+        .hero-header {
+            position: relative;
+            z-index: 20;
+            padding: 18px 0;
+        }
+
+        .header-row {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+        }
+
+        .header-left {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .menu-btn {
+            width: 42px;
+            height: 42px;
+            border-radius: 12px;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            color: #ffffff;
+            transition: background-color 0.2s ease;
+        }
+
+        .menu-btn:hover {
+            background: rgba(255, 255, 255, 0.14);
+        }
+
+        .signup-pill {
+            background: #ffffff;
+            color: var(--brand-green);
+            font-weight: 800;
+            font-size: 0.95rem;
+            padding: 9px 22px;
+            border-radius: 14px;
+            box-shadow: 0 6px 18px rgba(0, 0, 0, 0.12);
+            transition: transform 0.2s ease;
+        }
+
+        .signup-pill:hover {
+            transform: translateY(-1px);
+        }
+
+        .brand-logo {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            color: #ffffff;
+            font-weight: 900;
+            font-size: 1.55rem;
+            letter-spacing: -0.02em;
+        }
+
+        .brand-mark {
+            width: 42px;
+            height: 42px;
+            border-radius: 12px;
+            border: 2px solid rgba(255, 255, 255, 0.85);
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            background: rgba(255, 255, 255, 0.08);
+        }
+
+        /* Dropdown Nav Drawer */
+        .nav-drawer {
+            display: none;
+            position: relative;
+            z-index: 25;
+            margin-top: 10px;
+            background: var(--brand-green-deep);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            border-radius: var(--radius-md);
+            padding: 12px 16px;
+        }
+
+        .nav-drawer.open {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 14px;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .drawer-links {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 18px;
+            font-weight: 700;
+            font-size: 0.95rem;
+        }
+
+        .drawer-links a:hover {
+            text-decoration: underline;
+        }
+
+        .drawer-actions {
+            display: flex;
+            gap: 8px;
+            align-items: center;
+        }
+
+        .drawer-chip {
+            padding: 6px 12px;
+            border-radius: 999px;
+            background: rgba(255, 255, 255, 0.14);
+            color: #ffffff;
+            font-size: 0.82rem;
+            font-weight: 700;
+        }
+
+        /* ========== Hero Content ========== */
+        .hero-body {
+            position: relative;
+            z-index: 10;
+            padding: 36px 0 12px;
+            max-width: 680px;
+        }
+
+        .hero-headline {
+            font-size: clamp(2.5rem, 8vw, 4.1rem);
+            font-weight: 900;
+            line-height: 1.12;
+            margin-bottom: 20px;
+            color: #ffffff;
+        }
+
+        .hero-subtitle {
+            font-size: clamp(1.12rem, 2.8vw, 1.38rem);
+            line-height: 1.7;
+            color: var(--text-on-green-muted);
+            font-weight: 500;
+            margin-bottom: 30px;
+            max-width: 560px;
+        }
+
+        .hero-cta-stack {
+            display: flex;
+            flex-direction: column;
+            gap: 14px;
+            max-width: 440px;
+        }
+
+        .btn-white-solid {
+            width: 100%;
+            padding: 16px 24px;
+            border-radius: 16px;
+            background: #ffffff;
+            color: var(--brand-green);
+            font-size: 1.08rem;
+            font-weight: 800;
+            box-shadow: 0 10px 24px rgba(0, 0, 0, 0.14);
+            transition: transform 0.2s ease, background-color 0.2s ease;
+        }
+
+        .btn-white-solid:hover {
+            background: #f4fbf6;
+            transform: translateY(-2px);
+        }
+
+        .btn-white-outline {
+            width: 100%;
+            padding: 15px 24px;
+            border-radius: 16px;
+            background: transparent;
+            color: #ffffff;
+            border: 1.8px solid rgba(255, 255, 255, 0.85);
+            font-size: 1.08rem;
+            font-weight: 700;
+            transition: background-color 0.2s ease, transform 0.2s ease;
+        }
+
+        .btn-white-outline:hover {
+            background: rgba(255, 255, 255, 0.12);
+            transform: translateY(-2px);
+        }
+
+        .availability-row {
+            margin-top: 10px;
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: space-between;
+            gap: 10px;
+            font-size: 0.92rem;
+            color: rgba(255, 255, 255, 0.92);
+        }
+
+        .store-icons {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .pwa-link-btn {
+            font-size: 0.86rem;
+            font-weight: 800;
+            color: #ffffff;
+            text-decoration: underline;
+            text-underline-offset: 4px;
+        }
+
+        /* ========== Bottom Illustration Strip ========== */
+        .hero-art {
+            position: relative;
+            z-index: 10;
+            margin-top: 34px;
+            display: flex;
+            align-items: flex-end;
+            justify-content: space-between;
+            max-width: 560px;
+            padding-inline-start: 12px;
+        }
+
+        .user-tile {
+            width: 126px;
+            height: 126px;
+            background: #ffffff;
+            border-radius: 26px;
+            transform: rotate(-11deg);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 18px 34px rgba(0, 0, 0, 0.22);
+        }
+
+        .note-coin-cluster {
+            display: flex;
+            align-items: center;
+            gap: 28px;
+            padding-bottom: 18px;
+        }
+
+        .banknote-card {
+            width: 132px;
+            height: 76px;
+            border-radius: 16px;
+            background: linear-gradient(135deg, #f5c946 0%, #e0a81e 100%);
+            transform: rotate(18deg);
+            box-shadow: 0 14px 26px rgba(0, 0, 0, 0.2);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border: 3px solid rgba(255, 244, 194, 0.7);
+        }
+
+        .banknote-circle {
+            width: 34px;
+            height: 34px;
+            border-radius: 50%;
+            background: rgba(180, 125, 10, 0.35);
+        }
+
+        .coin-disc {
+            width: 52px;
+            height: 52px;
+            border-radius: 50%;
+            background: radial-gradient(circle at 30% 30%, #ffe07d, #d99b16);
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.2);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border: 3px solid rgba(255, 245, 200, 0.75);
+        }
+
+        .coin-slot {
+            width: 14px;
+            height: 14px;
+            border-radius: 3px;
+            background: rgba(130, 88, 5, 0.45);
+        }
+
+        /* ========== Lower Sections (Agents & FAQ) ========== */
+        .section {
+            padding: 64px 0;
+            border-top: 1px solid var(--surface-border);
+        }
+
+        .section-head {
+            text-align: center;
+            max-width: 620px;
+            margin: 0 auto 32px;
+        }
+
+        .section-badge {
+            display: inline-block;
+            padding: 5px 14px;
+            border-radius: 999px;
+            background: var(--accent-soft);
+            color: var(--accent);
+            font-weight: 800;
+            font-size: 0.85rem;
+            margin-bottom: 10px;
+        }
+
+        .section-title {
+            font-size: clamp(1.55rem, 3.5vw, 2.15rem);
+            font-weight: 900;
+            margin-bottom: 8px;
+        }
+
+        .section-sub {
+            color: var(--text-muted);
+        }
+
+        .agents-controls {
+            display: flex;
+            flex-direction: column;
+            gap: 14px;
+            margin-bottom: 24px;
+        }
+
+        .search-box {
+            max-width: 440px;
+            width: 100%;
+            margin: 0 auto;
+        }
+
+        .search-input {
+            width: 100%;
+            padding: 13px 16px;
+            border-radius: var(--radius-sm);
+            background: var(--surface-card);
+            border: 1px solid var(--surface-border);
+            font-size: 0.95rem;
+            outline: none;
+        }
+
+        .search-input:focus {
+            border-color: var(--accent);
+        }
+
+        .filter-pills {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 8px;
+        }
+
+        .pill-btn {
+            padding: 8px 16px;
+            border-radius: 999px;
+            background: var(--surface-card);
+            border: 1px solid var(--surface-border);
+            color: var(--text-muted);
+            font-size: 0.88rem;
+            font-weight: 700;
+        }
+
+        .pill-btn.active {
+            background: var(--brand-green);
+            border-color: var(--brand-green);
+            color: #ffffff;
+        }
+
+        .agents-grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 16px;
+        }
+
+        @media (min-width: 640px) {
+            .agents-grid { grid-template-columns: repeat(2, 1fr); }
+        }
+
+        @media (min-width: 1024px) {
+            .agents-grid { grid-template-columns: repeat(3, 1fr); }
+        }
+
+        .agent-card {
+            background: var(--surface-card);
+            border: 1px solid var(--surface-border);
+            border-radius: var(--radius-md);
+            padding: 20px;
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+
+        .agent-top {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            gap: 10px;
+        }
+
+        .agent-name { font-size: 1.05rem; font-weight: 800; }
+
+        .gov-tag {
+            padding: 4px 10px;
+            border-radius: 999px;
+            background: var(--accent-soft);
+            color: var(--accent);
+            font-size: 0.78rem;
+            font-weight: 800;
+        }
+
+        .agent-meta { font-size: 0.88rem; color: var(--text-muted); display: grid; gap: 4px; }
+        .service-badge { font-size: 0.8rem; font-weight: 700; color: var(--accent); }
+
+        .empty-state {
+            grid-column: 1 / -1;
+            text-align: center;
+            padding: 32px;
+            border-radius: var(--radius-md);
+            border: 1px dashed var(--surface-border);
+            color: var(--text-muted);
+        }
+
+        /* FAQ */
+        .faq-list {
+            max-width: 780px;
+            margin: 0 auto;
+            display: grid;
+            gap: 12px;
+        }
+
+        .faq-item {
+            background: var(--surface-card);
+            border: 1px solid var(--surface-border);
+            border-radius: var(--radius-md);
+            overflow: hidden;
+        }
+
+        .faq-question {
+            width: 100%;
+            padding: 18px 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 14px;
+            text-align: start;
+            font-weight: 800;
+        }
+
+        .faq-answer {
+            display: none;
+            padding: 0 20px 18px;
+            color: var(--text-muted);
+            font-size: 0.95rem;
+        }
+
+        .faq-item.open .faq-answer { display: block; }
+
+        .site-footer {
+            border-top: 1px solid var(--surface-border);
+            padding: 26px 0;
+            text-align: center;
+            color: var(--text-muted);
+            font-size: 0.88rem;
+        }
+
+        /* ========== Modals (Hidden by Default) ========== */
+        .modal-overlay {
+            display: none;
+            position: fixed;
+            inset: 0;
+            z-index: 1000;
+            background: rgba(0, 0, 0, 0.72);
+            backdrop-filter: blur(8px);
+            padding: 20px;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .modal-overlay.open { display: flex; }
+
+        .modal-card {
+            width: 100%;
+            max-width: 440px;
+            background: var(--surface-card);
+            border: 1px solid var(--surface-border);
+            border-radius: var(--radius-lg);
+            padding: 26px 22px;
+            box-shadow: var(--shadow);
+            position: relative;
+            max-height: 90vh;
+            overflow-y: auto;
+        }
+
+        .modal-close {
+            position: absolute;
+            top: 14px;
+            inset-inline-end: 14px;
+            width: 34px;
+            height: 34px;
+            border-radius: 50%;
+            background: var(--surface-bg);
+            color: var(--text-muted);
+            font-size: 1.15rem;
+        }
+
+        .modal-head { text-align: center; margin-bottom: 18px; padding-top: 4px; }
+        .modal-title { font-size: 1.25rem; font-weight: 900; margin-bottom: 6px; }
+        .modal-desc { font-size: 0.9rem; color: var(--text-muted); }
+
+        .form-grid { display: grid; gap: 12px; }
+        .field-label { display: block; font-size: 0.85rem; font-weight: 700; margin-bottom: 5px; }
+        .field-input, .field-select {
+            width: 100%;
+            padding: 12px 14px;
+            border-radius: var(--radius-sm);
+            background: var(--surface-bg);
+            border: 1px solid var(--surface-border);
+            font-size: 0.95rem;
+            outline: none;
+        }
+
+        .field-input:focus, .field-select:focus { border-color: var(--accent); }
+
+        .btn-submit-green {
+            width: 100%;
+            padding: 14px;
+            border-radius: var(--radius-sm);
+            background: var(--brand-green);
+            color: #ffffff;
+            font-weight: 800;
+            font-size: 1rem;
+            margin-top: 6px;
+        }
+
+        .submit-feedback {
+            display: none;
+            margin-top: 14px;
+            padding: 12px;
+            border-radius: var(--radius-sm);
+            background: var(--accent-soft);
+            color: var(--accent);
+            font-size: 0.9rem;
+            font-weight: 700;
+            text-align: center;
+        }
+
+        .submit-feedback.visible { display: block; }
+
+        .modal-tabs {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 6px;
+            background: var(--surface-bg);
+            padding: 5px;
+            border-radius: var(--radius-sm);
+            margin-bottom: 14px;
+        }
+
+        .tab-btn { padding: 9px; border-radius: 8px; font-weight: 800; font-size: 0.88rem; color: var(--text-muted); }
+        .tab-btn.active { background: var(--brand-green); color: #ffffff; }
+
+        .tab-panel { display: none; background: var(--surface-bg); border-radius: var(--radius-sm); padding: 14px; }
+        .tab-panel.active { display: block; }
+        .steps-list { padding-inline-start: 20px; display: grid; gap: 8px; font-size: 0.9rem; }
+    </style>
+</head>
+<body>
+    <!-- ========== Hero Green Canvas ========== -->
+    <div class="hero-canvas" id="top">
+        <!-- Subtle Curved Decorative Lines -->
+        <svg class="hero-curves" viewBox="0 0 800 900" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+            <path d="M-120 260C120 120 420 180 680 40" stroke="#ffffff" stroke-width="2.5"/>
+            <path d="M220 920C210 640 430 480 860 470" stroke="#ffffff" stroke-width="2.5"/>
+            <circle cx="720" cy="150" r="190" stroke="#ffffff" stroke-width="2"/>
+        </svg>
+
+        <header class="hero-header">
+            <div class="container">
+                <div class="header-row">
+                    <div class="header-left">
+                        <button type="button" class="menu-btn" onclick="toggleDrawer()" aria-label="القائمة">
+                            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round">
+                                <line x1="3" y1="7" x2="21" y2="7"></line>
+                                <line x1="3" y1="17" x2="21" y2="17"></line>
+                            </svg>
+                        </button>
+                        <button type="button" class="signup-pill" onclick="openRegModal('user')">سجّل</button>
+                    </div>
+
+                    <a href="#top" class="brand-logo">
+                        <span>ليرتك</span>
+                        <span class="brand-mark" aria-hidden="true">
+                            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#ffffff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                                <path d="M12 2v5"></path>
+                                <path d="M8.5 5.5 12 2l3.5 3.5"></path>
+                                <path d="M7 13.5V11a1.5 1.5 0 0 1 3 0v2"></path>
+                                <path d="M10 13V9.5a1.5 1.5 0 0 1 3 0V13"></path>
+                                <path d="M13 12.5V11a1.5 1.5 0 0 1 3 0v4.5a5 5 0 0 1-5 5h-1a5 5 0 0 1-5-5v-2a1.5 1.5 0 0 1 3 0"></path>
+                            </svg>
+                        </span>
+                    </a>
+                </div>
+
+                <nav class="nav-drawer" id="nav-drawer" aria-label="روابط الصفحة">
+                    <div class="drawer-links">
+                        <a href="#agents-directory" onclick="closeDrawer()">دليل الوكلاء</a>
+                        <a href="#faq" onclick="closeDrawer()">الأسئلة الشائعة</a>
+                        <a href="#top" onclick="openRegModal('merchant'); closeDrawer();">تسجيل تاجر</a>
+                    </div>
+                    <div class="drawer-actions">
+                        <button type="button" class="drawer-chip" onclick="openInstallModal()">تثبيت <bdi dir="ltr">PWA</bdi></button>
+                        <button type="button" class="drawer-chip" onclick="toggleTheme()">تبديل المظهر</button>
+                    </div>
+                </nav>
+            </div>
+        </header>
+
+        <section class="container hero-body">
+            <h1 class="hero-headline">سهل ومباشر<br>للاستخدام</h1>
+            <p class="hero-subtitle">
+                نُجهّز لك تطبيق «ليرتك» لتتمكّن من تحويل الأموال لأهلك وأصدقائك، والدفع في المتاجر، وتسديد فواتيرك… بكل سهولة وسرعة.
+            </p>
+
+            <div class="hero-cta-stack">
+                <button type="button" class="btn-white-solid" onclick="openRegModal('user')">
+                    سجّل اهتمامك كمستخدم
+                </button>
+                <button type="button" class="btn-white-outline" onclick="openRegModal('merchant')">
+                    سجّل اهتمامك كتاجر
+                </button>
+
+                <div class="availability-row">
+                    <span>متاح الآن كتطبيق ويب • قريباً على آيفون وأندرويد</span>
+                    <span class="store-icons" aria-label="أندرويد وآيفون">
+                        <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                            <path d="M17.6 9.48l1.84-3.18c.16-.31.04-.69-.26-.85-.29-.15-.65-.06-.83.22l-1.88 3.24a11.4 11.4 0 0 0-8.94 0L5.65 5.67c-.19-.29-.58-.38-.87-.2-.28.17-.37.54-.22.83L6.4 9.48A10.8 10.8 0 0 0 2 18h20a10.8 10.8 0 0 0-4.4-8.52zM7 15.25a1.25 1.25 0 1 1 0-2.5 1.25 1.25 0 0 1 0 2.5zm10 0a1.25 1.25 0 1 1 0-2.5 1.25 1.25 0 0 1 0 2.5z"/>
+                        </svg>
+                        <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                            <path d="M18.71 19.5c-.83 1.24-1.71 2.45-3.05 2.47-1.34.03-1.77-.79-3.29-.79-1.53 0-2 .77-3.27.82-1.31.05-2.3-1.32-3.14-2.53C4.25 17 2.94 12.45 4.7 9.39c.87-1.52 2.43-2.48 4.12-2.51 1.28-.02 2.5.87 3.29.87.78 0 2.26-1.07 3.81-.91.65.03 2.47.26 3.64 1.98-.09.06-2.17 1.28-2.15 3.81.03 3.02 2.65 4.03 2.68 4.04-.03.07-.42 1.44-1.38 2.83M15.97 6.33c.67-.81 1.12-1.94 1-3.08-.96.04-2.13.64-2.82 1.45-.61.71-1.15 1.87-1 2.98 1.07.08 2.15-.54 2.82-1.35z"/>
+                        </svg>
+                    </span>
+                    <button type="button" class="pwa-link-btn" onclick="openInstallModal()">تثبيت نسخة الويب (<bdi dir="ltr">PWA</bdi>)</button>
+                </div>
+            </div>
+
+            <!-- Bottom Illustration Strip -->
+            <div class="hero-art" aria-hidden="true">
+                <div class="user-tile">
+                    <svg width="70" height="70" viewBox="0 0 64 64" fill="#0d2318">
+                        <circle cx="32" cy="21" r="11"/>
+                        <path d="M12 54c0-11.5 9-19 20-19s20 7.5 20 19v2H12v-2z"/>
+                    </svg>
+                </div>
+                <div class="note-coin-cluster">
+                    <div class="banknote-card">
+                        <div class="banknote-circle"></div>
+                    </div>
+                    <div class="coin-disc">
+                        <div class="coin-slot"></div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <!-- ========== Lower Sections ========== -->
+    <main>
+        <!-- Agents Directory -->
+        <section class="section" id="agents-directory">
+            <div class="container">
+                <div class="section-head">
+                    <span class="section-badge">شبكة الوكلاء</span>
+                    <h2 class="section-title">دليل الوكلاء المعتمدين</h2>
+                    <p class="section-sub">ابحث عن أقرب نقطة إيداع وسحب في إدلب، حماة، حمص، دمشق، وحلب.</p>
+                </div>
+
+                <div class="agents-controls">
+                    <div class="search-box">
+                        <input type="text" id="agent-search" class="search-input" placeholder="ابحث باسم الوكيل أو المنطقة..." oninput="renderAgents()">
+                    </div>
+                    <div class="filter-pills" id="gov-pills"></div>
+                </div>
+
+                <div class="agents-grid" id="agents-grid"></div>
+            </div>
+        </section>
+
+        <!-- FAQ Accordion -->
+        <section class="section" id="faq">
+            <div class="container">
+                <div class="section-head">
+                    <span class="section-badge">مساعدة سريعة</span>
+                    <h2 class="section-title">الأسئلة الشائعة</h2>
+                    <p class="section-sub">إجابات واضحة حول التسجيل، تثبيت تطبيق الويب، والوكلاء.</p>
+                </div>
+                <div class="faq-list" id="faq-list"></div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="site-footer">
+        <div class="container">
+            © 2026 ليرتك (<bdi dir="ltr">Liratak</bdi>). جميع الحقوق محفوظة.
+        </div>
+    </footer>
+
+    <!-- ========== Registration Modal (Hidden by Default) ========== -->
+    <div class="modal-overlay" id="reg-modal" role="dialog" aria-modal="true" aria-labelledby="reg-modal-title" onclick="handleBackdropClose(event, 'reg-modal')">
+        <div class="modal-card">
+            <button type="button" class="modal-close" onclick="closeModal('reg-modal')" aria-label="إغلاق">×</button>
+            <div class="modal-head">
+                <h3 class="modal-title" id="reg-modal-title">سجّل اهتمامك</h3>
+                <p class="modal-desc" id="reg-modal-desc">أدخل بياناتك ليصلك إشعار فور تفعيل حسابك.</p>
+            </div>
+
+            <form class="form-grid" onsubmit="submitRegistration(event)">
+                <div>
+                    <label class="field-label" for="reg-role">الصفة</label>
+                    <select id="reg-role" class="field-select">
+                        <option value="user">مستخدم فردي</option>
+                        <option value="merchant">تاجر / نقطة بيع</option>
+                    </select>
+                </div>
+                <div>
+                    <label class="field-label" for="reg-name">الاسم الكامل</label>
+                    <input type="text" id="reg-name" class="field-input" required placeholder="مثال: أحمد المحمد">
+                </div>
+                <div>
+                    <label class="field-label" for="reg-phone">رقم الهاتف أو واتساب</label>
+                    <input type="tel" id="reg-phone" class="field-input" required placeholder="+963 ...">
+                </div>
+                <div>
+                    <label class="field-label" for="reg-gov">المحافظة</label>
+                    <select id="reg-gov" class="field-select">
+                        <option value="إدلب">إدلب</option>
+                        <option value="حماة">حماة</option>
+                        <option value="حمص">حمص</option>
+                        <option value="دمشق">دمشق</option>
+                        <option value="حلب">حلب</option>
+                    </select>
+                </div>
+                <button type="submit" class="btn-submit-green">إرسال التسجيل</button>
+            </form>
+
+            <div class="submit-feedback" id="reg-feedback">
+                تم تسجيل اهتمامك بنجاح! سنقوم بالتواصل معك قريباً.
+            </div>
+        </div>
+    </div>
+
+    <!-- ========== PWA Install Modal (Hidden by Default) ========== -->
+    <div class="modal-overlay" id="pwa-modal" role="dialog" aria-modal="true" aria-labelledby="pwa-modal-title" onclick="handleBackdropClose(event, 'pwa-modal')">
+        <div class="modal-card">
+            <button type="button" class="modal-close" onclick="closeModal('pwa-modal')" aria-label="إغلاق">×</button>
+            <div class="modal-head">
+                <h3 class="modal-title" id="pwa-modal-title">تثبيت ليرتك (<bdi dir="ltr">PWA</bdi>)</h3>
+                <p class="modal-desc">أضف نسخة الويب إلى الشاشة الرئيسية لتعمل كتطبيق سريع.</p>
+            </div>
+
+            <div id="pwa-one-tap" style="display:none; margin-bottom:14px;">
+                <button type="button" class="btn-submit-green" onclick="triggerPwaInstall()">تثبيت الآن بضغطة واحدة</button>
+            </div>
+
+            <div class="modal-tabs" role="tablist">
+                <button type="button" class="tab-btn active" id="tab-and" onclick="switchPwaTab('and')"><bdi dir="ltr">Android</bdi></button>
+                <button type="button" class="tab-btn" id="tab-ios" onclick="switchPwaTab('ios')"><bdi dir="ltr">iPhone</bdi></button>
+            </div>
+
+            <div class="tab-panel active" id="panel-and">
+                <ol class="steps-list">
+                    <li>افتح الصفحة في <bdi dir="ltr">Chrome</bdi>.</li>
+                    <li>اضغط على قائمة النقاط الثلاث (<bdi dir="ltr">⋮</bdi>).</li>
+                    <li>اختر «تثبيت التطبيق» أو «إضافة إلى الشاشة الرئيسية».</li>
+                </ol>
+            </div>
+
+            <div class="tab-panel" id="panel-ios">
+                <ol class="steps-list">
+                    <li>افتح الصفحة في <bdi dir="ltr">Safari</bdi>.</li>
+                    <li>اضغط على أيقونة المشاركة (<bdi dir="ltr">Share</bdi>).</li>
+                    <li>اختر «إضافة إلى الشاشة الرئيسية» (<bdi dir="ltr">Add to Home Screen</bdi>).</li>
+                </ol>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        const AGENTS_DATA = [
+            { gov: "إدلب", name: "مركز النور للصرافة", area: "وسط المدينة - شارع الثلاثين", hours: "09:00 - 20:00", service: "إيداع وسحب" },
+            { gov: "حماة", name: "مكتب العاصي للخدمات المالية", area: "ساحة العاصي - مقابل النواعير", hours: "09:00 - 19:00", service: "إيداع وسحب" },
+            { gov: "حمص", name: "نقطة الشام باي", area: "شارع الدبلان التجاري", hours: "10:00 - 21:00", service: "إيداع وسحب" },
+            { gov: "دمشق", name: "مركز الياسمين المعتمد", area: "المزة - أتوستراد", hours: "09:00 - 21:00", service: "إيداع وسحب" },
+            { gov: "حلب", name: "مكتب الشهباء للتحويل", area: "حي العزيزية - قرب الحديقة", hours: "09:30 - 20:00", service: "إيداع وسحب" }
+        ];
+
+        const GOVERNORATES = ["الكل", "إدلب", "حماة", "حمص", "دمشق", "حلب"];
+
+        const FAQ_DATA = [
+            { q: "كيف أستخدم ليرتك الآن قبل صدور المتاجر؟", a: 'يمكنك تثبيت نسخة الويب (<bdi dir="ltr">PWA</bdi>) على هاتفك من القائمة أو زر التثبيت، وتسجيل اهتمامك كمستخدم أو كتاجر.' },
+            { q: "ما الفرق بين تسجيل مستخدم وتسجيل تاجر؟", a: "حساب المستخدم مخصص للتحويل والدفع اليومي، بينما حساب التاجر مخصص لاستقبال المدفوعات عبر رمز QR وإدارة الفواتير." },
+            { q: "أين تتوفر نقاط الإيداع والسحب؟", a: "تتوفر نقاط الوكلاء المعتمدين في إدلب، حماة، حمص، دمشق، وحلب ويمكن تصفيتها في الدليل أعلاه." },
+            { q: "هل بيانات التسجيل الحالية نهائية؟", a: "هذه واجهة تسجيل مبدئية لتجميع الاهتمام؛ وعند ربط الخادم الرسمي سيتم إرسال رمز التحقق للرقم المسجّل." }
+        ];
+
+        let activeGov = "الكل";
+        let deferredPrompt = null;
+
+        function toggleDrawer() {
+            document.getElementById("nav-drawer").classList.toggle("open");
+        }
+
+        function closeDrawer() {
+            document.getElementById("nav-drawer").classList.remove("open");
+        }
+
+        function toggleTheme() {
+            const root = document.documentElement;
+            const isLight = root.getAttribute("data-theme") === "light";
+            root.setAttribute("data-theme", isLight ? "dark" : "light");
+        }
+
+        function openRegModal(role) {
+            const select = document.getElementById("reg-role");
+            const title = document.getElementById("reg-modal-title");
+            const desc = document.getElementById("reg-modal-desc");
+            document.getElementById("reg-feedback").classList.remove("visible");
+
+            if (role === "merchant") {
+                select.value = "merchant";
+                title.textContent = "سجّل اهتمامك كتاجر";
+                desc.textContent = "انضم لشبكة متاجر ليرتك لاستقبال المدفوعات بسهولة.";
+            } else {
+                select.value = "user";
+                title.textContent = "سجّل اهتمامك كمستخدم";
+                desc.textContent = "احجز أولوية التفعيل فور فتح الحسابات الجديدة.";
+            }
+            document.getElementById("reg-modal").classList.add("open");
+        }
+
+        function submitRegistration(e) {
+            e.preventDefault();
+            document.getElementById("reg-feedback").classList.add("visible");
+            e.target.reset();
+        }
+
+        function openInstallModal() {
+            document.getElementById("pwa-modal").classList.add("open");
+        }
+
+        function closeModal(id) {
+            document.getElementById(id).classList.remove("open");
+        }
+
+        function handleBackdropClose(e, id) {
+            if (e.target.id === id) closeModal(id);
+        }
+
+        function switchPwaTab(tab) {
+            document.getElementById("tab-and").classList.toggle("active", tab === "and");
+            document.getElementById("tab-ios").classList.toggle("active", tab === "ios");
+            document.getElementById("panel-and").classList.toggle("active", tab === "and");
+            document.getElementById("panel-ios").classList.toggle("active", tab === "ios");
+        }
+
+        function renderGovPills() {
+            const box = document.getElementById("gov-pills");
+            box.innerHTML = GOVERNORATES.map(g => `
+                <button type="button" class="pill-btn ${activeGov === g ? "active" : ""}" onclick="selectGov('${g}')">${g}</button>
+            `).join("");
+        }
+
+        function selectGov(g) {
+            activeGov = g;
+            renderGovPills();
+            renderAgents();
+        }
+
+        function renderAgents() {
+            const q = document.getElementById("agent-search").value.trim().toLowerCase();
+            const grid = document.getElementById("agents-grid");
+            const list = AGENTS_DATA.filter(a => {
+                const matchGov = activeGov === "الكل" || a.gov === activeGov;
+                const matchText = !q || `${a.name} ${a.area} ${a.gov}`.toLowerCase().includes(q);
+                return matchGov && matchText;
+            });
+
+            if (!list.length) {
+                grid.innerHTML = `<div class="empty-state">لا يوجد وكلاء مطابقون لبحثك حالياً.</div>`;
+                return;
+            }
+
+            grid.innerHTML = list.map(a => `
+                <article class="agent-card">
+                    <div class="agent-top">
+                        <h3 class="agent-name">${a.name}</h3>
+                        <span class="gov-tag">${a.gov}</span>
+                    </div>
+                    <div class="agent-meta">
+                        <div>${a.area}</div>
+                        <div>ساعات العمل: <bdi dir="ltr">${a.hours}</bdi></div>
+                    </div>
+                    <div class="service-badge">● ${a.service}</div>
+                </article>
+            `).join("");
+        }
+
+        function renderFaq() {
+            const list = document.getElementById("faq-list");
+            list.innerHTML = FAQ_DATA.map((item, idx) => `
+                <div class="faq-item ${idx === 0 ? "open" : ""}">
+                    <button type="button" class="faq-question" onclick="this.parentElement.classList.toggle('open')">
+                        <span>${item.q}</span>
+                        <span>⌄</span>
+                    </button>
+                    <div class="faq-answer">${item.a}</div>
+                </div>
+            `).join("");
+        }
+
+        function initPwaManifest() {
+            const svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><rect width="512" height="512" rx="112" fill="#16803c"/><path d="M168 128h32v192h144v32H168V128z" fill="#ffffff"/></svg>`;
+            const iconUrl = "data:image/svg+xml;charset=utf-8," + encodeURIComponent(svg);
+            document.getElementById("apple-touch-icon").href = iconUrl;
+            const manifest = {
+                name: "ليرتك - Liratak",
+                short_name: "ليرتك",
+                start_url: ".",
+                display: "standalone",
+                background_color: "#16803c",
+                theme_color: "#16803c",
+                icons: [{ src: iconUrl, sizes: "512x512", type: "image/svg+xml" }]
+            };
+            document.getElementById("dynamic-manifest").href = URL.createObjectURL(new Blob([JSON.stringify(manifest)], { type: "application/json" }));
+        }
+
+        window.addEventListener("beforeinstallprompt", (e) => {
+            e.preventDefault();
+            deferredPrompt = e;
+            document.getElementById("pwa-one-tap").style.display = "block";
+        });
+
+        async function triggerPwaInstall() {
+            if (!deferredPrompt) return;
+            deferredPrompt.prompt();
+            await deferredPrompt.userChoice;
+            deferredPrompt = null;
+        }
+
+        initPwaManifest();
+        renderGovPills();
+        renderAgents();
+        renderFaq();
+    </script>
+</body>
+</html>
